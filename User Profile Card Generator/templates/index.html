@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Profile Card Generator</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:500px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.card{
+    margin-top:20px;
+    border:1px solid #ddd;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+    display:none;
+}
+
+.card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>User Profile Card Generator</h2>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter Name">
+
+    <textarea
+        id="bio"
+        placeholder="Enter Bio"></textarea>
+
+    <input
+        type="text"
+        id="image"
+        placeholder="Enter Image URL">
+
+    <button onclick="generateProfile()">
+        Generate Profile
+    </button>
+
+    <div class="card" id="profileCard">
+
+        <img id="profileImage">
+
+        <h3 id="profileName"></h3>
+
+        <p id="profileBio"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+async function generateProfile(){
+
+    const name =
+        document.getElementById("name").value;
+
+    const bio =
+        document.getElementById("bio").value;
+
+    const image =
+        document.getElementById("image").value;
+
+    const response =
+        await fetch('/generate-profile',{
+
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify({
+                name:name,
+                bio:bio,
+                image:image
+            })
+        });
+
+    const data = await response.json();
+
+    document.getElementById("profileName")
+        .innerText = data.name;
+
+    document.getElementById("profileBio")
+        .innerText = data.bio;
+
+    document.getElementById("profileImage")
+        .src = data.image;
+
+    document.getElementById("profileCard")
+        .style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
